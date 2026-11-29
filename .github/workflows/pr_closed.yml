@@ -1,0 +1,19 @@
+name: Pull Request Closed
+
+on:
+  pull_request_target:
+    types: [closed]
+
+permissions:
+  pull-requests: write
+
+jobs:
+  removeReviewLabel:
+    name: Remove review-needed label
+    if: contains(github.event.pull_request.labels.*.name, 'review-needed')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Remove label
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X DELETE "repos/${{ github.repository }}/issues/${{ github.event.pull_request.number }}/labels/review-needed"
