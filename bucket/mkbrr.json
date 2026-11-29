@@ -1,12 +1,12 @@
 {
-    "version": "1.27.0",
+    "version": "1.29.0",
     "description": "Fast tool to create, modify and inspect torrent files",
     "homepage": "https://mkbrr.com",
     "license": "GPL-2.0-only",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/autobrr/mkbrr/releases/download/v1.27.0/mkbrr_1.27.0_windows_x86_64.zip",
-            "hash": "8a6bc6a86ef8a2359eeed993c51ca41395e2d55e549b0afde45eb5e4079e1de3"
+            "url": "https://github.com/autobrr/mkbrr/releases/download/v1.29.0/mkbrr_1.29.0_windows_x86_64.zip",
+            "hash": "74e8e8a621efe25137ac08d0f8ee33d83ceea1813ba8af165d1fdf258e1ccdc5"
         }
     },
     "bin": "mkbrr.exe",
