@@ -38,6 +38,24 @@ Describe 'Get-ClosedIssue' {
         Get-ClosedIssue -Body $body | Should -BeNullOrEmpty
     }
 
+    It 'ignores keywords that GitHub does not render as text' {
+        # The PR template is mostly HTML comments; a keyword left in one closes nothing.
+        $body = @(
+            '<!-- Closes #5 -->'
+            '<!--'
+            '  Fixes #6'
+            '-->'
+            'Run `Fixes #7` to see.'
+            '```'
+            'Resolves #8'
+            '```'
+            'Fixes'
+            '#9'
+        ) -join "`r`n"
+
+        Get-ClosedIssue -Body $body | Should -BeNullOrEmpty
+    }
+
     It 'returns nothing for a pull request without a description' {
         Get-ClosedIssue -Body $null | Should -BeNullOrEmpty
         Get-ClosedIssue -Body '' | Should -BeNullOrEmpty
