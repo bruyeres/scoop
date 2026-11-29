@@ -20,3 +20,21 @@ jobs:
         uses: ScoopInstaller/GithubActions@5bceeda181721d9d10a18fdcc3ddca6f33467ae6 # v3.0.0
         env:
           SKIP_UPDATED: 1
+
+  # Excavator logs manifest failures (e.g. a broken checkver) as "ERROR ..." but still
+  # exits 0, so read its finished log and fail the run if any were reported.
+  check-log:
+    name: Check Excavator log
+    needs: excavate
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Fail on Excavator errors
+        shell: pwsh
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: ./scripts/Assert-ExcavatorLog.ps1 -Repository '${{ github.repository }}' -RunId ${{ github.run_id }} -Attempt ${{ github.run_attempt }}
