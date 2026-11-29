@@ -14,9 +14,10 @@ param(
     [Parameter(Mandatory)] [string] $Repository,
     [Parameter(Mandatory)] [long] $RunId,
     [int] $Attempt = 1,
-    [string] $JobName = 'Excavate',
     [string] $Token = $env:GITHUB_TOKEN
 )
+
+$JobName = 'Excavate'
 
 $ErrorActionPreference = 'Stop'
 Import-Module "$PSScriptRoot/ExcavatorLog.psm1" -Force
@@ -32,9 +33,21 @@ $jobs = (Invoke-RestMethod -Headers $headers -Uri "$api/runs/$RunId/attempts/$At
 $job = $jobs | Where-Object name -EQ $JobName | Select-Object -First 1
 if (-not $job) { throw "No '$JobName' job in run $RunId (attempt $Attempt)" }
 
-# Redirects to a signed blob URL; PowerShell drops the Authorization header on that hop.
-$log = (Invoke-WebRequest -Headers $headers -Uri "$api/jobs/$($job.id)/logs").Content
-if ($log -is [byte[]]) { $log = [System.Text.Encoding]::UTF8.GetString($log) }
+# The log can lag behind the job finishing; a partial log could hide errors, so wait
+# until the action's closing line is in it.
+$log = ''
+foreach ($try in 1..6) {
+    try {
+        # Redirects to a signed blob URL; PowerShell drops the Authorization header on that hop.
+        $log = (Invoke-WebRequest -Headers $headers -Uri "$api/jobs/$($job.id)/logs").Content
+        if ($log -is [byte[]]) { $log = [System.Text.Encoding]::UTF8.GetString($log) }
+    } catch {
+        Write-Host "Fetching the $JobName log failed (try $try): $($_.Exception.Message)"
+    }
+    if ($log -match 'INFO: Scheduled finished') { break }
+    if ($try -eq 6) { throw "The $JobName log is missing or incomplete: $($job.html_url)" }
+    Start-Sleep -Seconds 10
+}
 
 $errors = @(Get-ExcavatorError -Log ($log -split '\r?\n'))
 if ($errors.Count -eq 0) {
