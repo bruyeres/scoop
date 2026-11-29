@@ -10,7 +10,9 @@
         }
     },
     "bin": "mkbrr.exe",
-    "checkver": "github",
+    "checkver": {
+        "github": "https://github.com/autobrr/mkbrr"
+    },
     "autoupdate": {
         "architecture": {
             "64bit": {
