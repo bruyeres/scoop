@@ -2,13 +2,19 @@ name: Pull Requests
 
 on:
   pull_request:
-    types: [opened]
+    types: [opened, synchronize]
   issue_comment:
     types: [created]
 
 permissions:
   contents: read
   pull-requests: write
+
+# One run per PR: a newer push or /verify cancels the older run, so a stale result
+# can't land last. Other comments get a unique group so they never cancel a check.
+concurrency:
+  group: ${{ github.workflow }}-${{ (github.event_name == 'pull_request' || (github.event.issue.pull_request && startsWith(github.event.comment.body, '/verify'))) && format('pr-{0}', github.event.pull_request.number || github.event.issue.number) || github.run_id }}
+  cancel-in-progress: true
 
 jobs:
   pullRequestHandler:
@@ -18,5 +24,15 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # ScoopInstaller/GithubActions only runs the checks for 'opened' and silently
+      # passes on any other PR action, so present a pushed update as a fresh PR.
+      # PRs from forks still skip the checks (read-only token); use /verify there.
+      - name: Treat PR update as opened
+        if: github.event.action == 'synchronize'
+        shell: pwsh
+        run: |
+          $payload = Get-Content $env:GITHUB_EVENT_PATH -Raw | ConvertFrom-Json
+          $payload.action = 'opened'
+          ConvertTo-Json $payload -Depth 100 | Set-Content $env:GITHUB_EVENT_PATH
       - name: Run Pull Request Handler
         uses: ScoopInstaller/GithubActions@5bceeda181721d9d10a18fdcc3ddca6f33467ae6 # v3.0.0

@@ -10,4 +10,4 @@
 
 - Manifests live in `bucket/<app>.json`.
 - Commit messages follow Scoop's style: `<app>: Add version <x.y.z>`, `<app>: Fix checkver`, etc.
-- The PR bot runs Lint, Description, License, Hashes, Checkver and Autoupdate checks. If a check fails, fix the manifest and comment `/verify` on the PR to rerun them.
+- The PR bot runs Lint, Description, License, Hashes, Checkver and Autoupdate checks. If a check fails, push a fix to the PR branch and the checks rerun automatically. Comment `/verify` to rerun them by hand; PRs from forks always need this.
