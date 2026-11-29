@@ -1,0 +1,27 @@
+{
+    "version": "0.1.11",
+    "description": "Free, open-source archive extractor that frees space from the archive as files are extracted (ZIP, 7z, RAR, tar and split archives)",
+    "homepage": "https://hatchzip.dev",
+    "license": "Apache-2.0|MIT",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/xevrion/hatchzip/releases/download/v0.1.11/HatchZip-x64-portable.zip",
+            "hash": "33465d4278dbf324df9abb399741cfe1e06cf1c8817c492b7fdde4d7e8715bdb"
+        }
+    },
+    "bin": "hatchzip.exe",
+    "shortcuts": [
+        [
+            "hatchzip-gui.exe",
+            "HatchZip"
+        ]
+    ],
+    "checkver": "github",
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/xevrion/hatchzip/releases/download/v$version/HatchZip-x64-portable.zip"
+            }
+        }
+    }
+}
