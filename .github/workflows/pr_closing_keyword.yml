@@ -19,6 +19,10 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # Run the check as it is on the base branch, so a PR can't edit it to pass.
+          # A PR that changes the check is therefore judged by the old version.
+          ref: ${{ github.event.pull_request.base.sha }}
       - name: Require a closing keyword
         shell: pwsh
         env:
