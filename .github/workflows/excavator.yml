@@ -21,8 +21,8 @@ jobs:
         env:
           SKIP_UPDATED: 1
 
-  # Excavator logs manifest failures (e.g. a broken checkver) as "ERROR ..." but still
-  # exits 0, so read its finished log and fail the run if any were reported.
+  # Excavator logs manifest failures (e.g. a broken checkver) but still exits 0,
+  # so read its finished log and fail the run if any were reported.
   check-log:
     name: Check Excavator log
     needs: excavate

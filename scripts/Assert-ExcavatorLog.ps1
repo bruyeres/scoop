@@ -1,11 +1,12 @@
 #Requires -Version 7
 <#
 .SYNOPSIS
-    Fail when the Excavate job of a workflow run logged any Scoop ERROR.
+    Fail when the Excavate job of a workflow run logged any manifest failure.
 .DESCRIPTION
     Excavator (ScoopInstaller/GithubActions) logs per-manifest failures such as a broken
-    checkver as "ERROR ..." but still exits 0. This downloads the finished Excavate job's
-    log, reports each ERROR as a workflow annotation and exits 1 if there were any.
+    checkver but still exits 0. This downloads the finished Excavate job's log, reports
+    each failure (see Get-ExcavatorError) as a workflow annotation and exits 1 if there
+    were any.
 .EXAMPLE
     $env:GITHUB_TOKEN = gh auth token
     .\scripts\Assert-ExcavatorLog.ps1 -Repository bruyeres/scoop -RunId 45315886639
