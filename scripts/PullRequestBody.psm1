@@ -1,12 +1,17 @@
 Function Get-ClosedIssue {
     <#
     .SYNOPSIS
-        List the issues a pull request body closes through GitHub closing keywords.
+        List the issues in a repository that a pull request body closes through GitHub
+        closing keywords.
     #>
     param(
         [Parameter(Mandatory)]
         [AllowEmptyString()]
-        [string] $Body
+        [string] $Body,
+
+        # The pull request's repository, as "owner/repo". Issues in others don't count.
+        [Parameter(Mandatory)]
+        [string] $Repository
     )
 
     # GitHub only acts on rendered text: drop HTML comments, fenced and inline code.
@@ -15,7 +20,8 @@ Function Get-ClosedIssue {
         -replace '`[^`\r\n]*`', ''
 
     $keywordPattern = 'close[sd]?|fix(?:e[sd])?|resolve[sd]?'
-    $issuePattern = '#\d+|[\w.-]+/[\w.-]+#\d+|https://github\.com/[\w.-]+/[\w.-]+/issues/\d+'
+    $repo = [regex]::Escape($Repository)
+    $issuePattern = "#\d+|$repo#\d+|https://github\.com/$repo/issues/\d+"
     $pattern = "(?i)\b(?:$keywordPattern)(?::[ \t]*|[ \t]+)(?<issue>$issuePattern)\b"
     foreach ($match in [regex]::Matches($text, $pattern)) {
         $match.Groups['issue'].Value
