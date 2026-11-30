@@ -7,18 +7,29 @@ on:
     - cron: '20 */4 * * *'
 
 permissions:
-  contents: write
+  # Pushes use the GitHub App token below, not GITHUB_TOKEN.
+  contents: read
 
 jobs:
   excavate:
     name: Excavate
     runs-on: windows-latest
     steps:
+      # main is protected and GITHUB_TOKEN can't bypass the ruleset, so push as
+      # the bucket's GitHub App, which is on the ruleset's bypass list.
+      - name: Create app token
+        id: app-token
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ vars.EXCAVATOR_CLIENT_ID }}
+          private-key: ${{ secrets.EXCAVATOR_PRIVATE_KEY }}
+          permission-contents: write
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Excavate
         uses: ScoopInstaller/GithubActions@5bceeda181721d9d10a18fdcc3ddca6f33467ae6 # v3.0.0
         env:
+          GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
           SKIP_UPDATED: 1
 
   # Excavator logs manifest failures (e.g. a broken checkver) but still exits 0,
