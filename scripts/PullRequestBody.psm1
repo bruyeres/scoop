@@ -20,8 +20,8 @@ Function Get-ClosedIssue {
         -replace '`[^`\r\n]*`', ''
 
     $keywordPattern = 'close[sd]?|fix(?:e[sd])?|resolve[sd]?'
-    $repo = [regex]::Escape($Repository)
-    $issuePattern = "#\d+|$repo#\d+|https://github\.com/$repo/issues/\d+"
+    $repoPattern = [regex]::Escape($Repository)
+    $issuePattern = "#\d+|$repoPattern#\d+|https://github\.com/$repoPattern/issues/\d+"
     $pattern = "(?i)\b(?:$keywordPattern)(?::[ \t]*|[ \t]+)(?<issue>$issuePattern)\b"
     foreach ($match in [regex]::Matches($text, $pattern)) {
         $match.Groups['issue'].Value
