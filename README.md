@@ -11,6 +11,7 @@ Template bucket for [Scoop](https://scoop.sh), the Windows command-line installe
 | [crystaldiskinfo-aoi-edition](bucket/crystaldiskinfo-aoi-edition.json) | HDD/SSD health monitoring utility (Aoi Edition) |
 | [foobar2000](bucket/foobar2000.json) | Advanced freeware audio player (portable mode) |
 | [hatchzip](bucket/hatchzip.json) | Archive extractor that frees space as files are extracted (ZIP, 7z, RAR, tar) |
+| [mcaselector](bucket/mcaselector.json) | Tool to select, export and delete chunks and regions of Minecraft worlds |
 | [mkbrr](bucket/mkbrr.json) | Fast CLI tool to create, modify and inspect torrent files |
 | [mkbrr-gui](bucket/mkbrr-gui.json) | Desktop GUI for mkbrr |
 | [osp-tracker](bucket/osp-tracker.json) | Video analysis and modeling tool for physics |
