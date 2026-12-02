@@ -15,6 +15,7 @@ Template bucket for [Scoop](https://scoop.sh), the Windows command-line installe
 | [mkbrr](bucket/mkbrr.json) | Fast CLI tool to create, modify and inspect torrent files |
 | [mkbrr-gui](bucket/mkbrr-gui.json) | Desktop GUI for mkbrr |
 | [osp-tracker](bucket/osp-tracker.json) | Video analysis and modeling tool for physics |
+| [scxvid](bucket/scxvid.json) | Generates Xvid keyframe logs from Y4M video (standalone SCXvid) |
 | [zed](bucket/zed.json) | High-performance code editor (with Explorer context menu entries) |
 
 ## How do I install these manifests?
