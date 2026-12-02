@@ -16,7 +16,7 @@
     "bin": "scxvid.exe",
     "checkver": {
         "github": "https://github.com/soyokaze/SCXvid-standalone",
-        "regex": "/releases/tag/r(\\d+)"
+        "regex": "(?:/releases/tag/|^)r(\\d+)"
     },
     "autoupdate": {
         "architecture": {
