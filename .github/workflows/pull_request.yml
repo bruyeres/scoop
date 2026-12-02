@@ -31,8 +31,21 @@ jobs:
         if: github.event.action == 'synchronize'
         shell: pwsh
         run: |
+          "DIAG path: $env:GITHUB_EVENT_PATH"
+          "DIAG hash before: $((Get-FileHash $env:GITHUB_EVENT_PATH).Hash)"
           $payload = Get-Content $env:GITHUB_EVENT_PATH -Raw | ConvertFrom-Json
+          "DIAG action before: $($payload.action)"
           $payload.action = 'opened'
           ConvertTo-Json $payload -Depth 100 | Set-Content $env:GITHUB_EVENT_PATH
+          "DIAG hash after: $((Get-FileHash $env:GITHUB_EVENT_PATH).Hash)"
+          "DIAG action after: $((Get-Content $env:GITHUB_EVENT_PATH -Raw | ConvertFrom-Json).action)"
+      - name: DIAG reread event
+        if: github.event.action == 'synchronize'
+        shell: pwsh
+        run: |
+          "DIAG path: $env:GITHUB_EVENT_PATH"
+          "DIAG hash: $((Get-FileHash $env:GITHUB_EVENT_PATH).Hash)"
+          "DIAG action: $((Get-Content $env:GITHUB_EVENT_PATH -Raw | ConvertFrom-Json).action)"
+          Get-ChildItem (Split-Path $env:GITHUB_EVENT_PATH) | Format-Table Name, Length, LastWriteTime | Out-String
       - name: Run Pull Request Handler
         uses: ScoopInstaller/GithubActions@5bceeda181721d9d10a18fdcc3ddca6f33467ae6 # v3.0.0
