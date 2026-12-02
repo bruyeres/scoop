@@ -17,6 +17,7 @@ Template bucket for [Scoop](https://scoop.sh), the Windows command-line installe
 | [opus-tools-chocobo1](bucket/opus-tools-chocobo1.json) | Opus encode/decode/info CLI tools (Chocobo1's unofficial builds) |
 | [opus-tools-rarewares](bucket/opus-tools-rarewares.json) | Opus encode/decode/info CLI tools (RareWares builds, newer libopus) |
 | [osp-tracker](bucket/osp-tracker.json) | Video analysis and modeling tool for physics |
+| [parpar](bucket/parpar.json) | High performance PAR2 creation tool |
 | [scxvid](bucket/scxvid.json) | Generates Xvid keyframe logs from Y4M video (standalone SCXvid) |
 | [zed](bucket/zed.json) | High-performance code editor (with Explorer context menu entries) |
 
