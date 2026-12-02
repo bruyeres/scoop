@@ -25,14 +25,26 @@ jobs:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       # ScoopInstaller/GithubActions only runs the checks for 'opened' and silently
-      # passes on any other PR action, so present a pushed update as a fresh PR.
+      # passes on any other PR action, so a pushed update has to look like a fresh PR.
+      # The runner restores event.json before every step, so an earlier step can't
+      # rewrite it: run the action's script here, in the same step as the rewrite.
       # PRs from forks still skip the checks (read-only token); use /verify there.
-      - name: Treat PR update as opened
-        if: github.event.action == 'synchronize'
-        shell: pwsh
-        run: |
-          $payload = Get-Content $env:GITHUB_EVENT_PATH -Raw | ConvertFrom-Json
-          $payload.action = 'opened'
-          ConvertTo-Json $payload -Depth 100 | Set-Content $env:GITHUB_EVENT_PATH
       - name: Run Pull Request Handler
-        uses: ScoopInstaller/GithubActions@5bceeda181721d9d10a18fdcc3ddca6f33467ae6 # v3.0.0
+        shell: pwsh
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          EVENT_ACTION: ${{ github.event.action }}
+          # ScoopInstaller/GithubActions v3.0.0
+          ACTIONS_SHA: 5bceeda181721d9d10a18fdcc3ddca6f33467ae6
+        run: |
+          $actionDir = Join-Path $env:RUNNER_TEMP 'GithubActions'
+          git init --quiet $actionDir
+          git -C $actionDir fetch --quiet --depth 1 https://github.com/ScoopInstaller/GithubActions $env:ACTIONS_SHA
+          git -C $actionDir checkout --quiet FETCH_HEAD
+          if ($env:EVENT_ACTION -eq 'synchronize') {
+              $payload = Get-Content $env:GITHUB_EVENT_PATH -Raw | ConvertFrom-Json
+              $payload.action = 'opened'
+              ConvertTo-Json $payload -Depth 100 | Set-Content $env:GITHUB_EVENT_PATH
+          }
+          & (Join-Path $actionDir 'action.ps1')
+          exit $LASTEXITCODE
