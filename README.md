@@ -14,6 +14,7 @@ Template bucket for [Scoop](https://scoop.sh), the Windows command-line installe
 | [mcaselector](bucket/mcaselector.json) | Tool to select, export and delete chunks and regions of Minecraft worlds |
 | [mkbrr](bucket/mkbrr.json) | Fast CLI tool to create, modify and inspect torrent files |
 | [mkbrr-gui](bucket/mkbrr-gui.json) | Desktop GUI for mkbrr |
+| [nyuu](bucket/nyuu.json) | Flexible Usenet binary posting tool |
 | [opus-tools-chocobo1](bucket/opus-tools-chocobo1.json) | Opus encode/decode/info CLI tools (Chocobo1's unofficial builds) |
 | [opus-tools-rarewares](bucket/opus-tools-rarewares.json) | Opus encode/decode/info CLI tools (RareWares builds, newer libopus) |
 | [osp-tracker](bucket/osp-tracker.json) | Video analysis and modeling tool for physics |
