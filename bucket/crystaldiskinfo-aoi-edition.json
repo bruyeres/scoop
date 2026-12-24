@@ -1,10 +1,10 @@
 {
-    "version": "9.9.5",
+    "version": "9.9.6",
     "description": "HDD/SSD health monitor with S.M.A.R.T. support (Aoi edition)",
     "homepage": "https://crystalmark.info/en/software/crystaldiskinfo/",
     "license": "MIT",
-    "url": "https://sourceforge.net/projects/crystaldiskinfo/files/9.9.5/CrystalDiskInfo9_9_5Aoi.zip",
-    "hash": "213994efd69d0e10d7d1d2943d40d9a662a023c092178ed7e373520a4b90be68",
+    "url": "https://sourceforge.net/projects/crystaldiskinfo/files/9.9.6/CrystalDiskInfo9_9_6Aoi.zip",
+    "hash": "sha1:f4b45aec2cf6f72332f13af35b6bc550a2071a77",
     "architecture": {
         "64bit": {
             "bin": [
