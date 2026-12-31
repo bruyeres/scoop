@@ -1,0 +1,36 @@
+{
+    "version": "2026.53.0",
+    "description": "Independent web browser with its own engine (alpha)",
+    "homepage": "https://ladybird.org/",
+    "license": "BSD-2-Clause",
+    "notes": "Ladybird tells you when a new version is out, but this copy does not update itself. Use 'scoop update ladybird' instead of downloading the installer.",
+    "architecture": {
+        "64bit": {
+            "url": "https://download.ladybird.org/windows/2026.53.0/ladybird-2026.53.0-Windows-x64.exe",
+            "hash": "85115a546c21ca76d06085b0e9f901cca710f47da6d627a4e3cb2415b09cd060"
+        }
+    },
+    "innosetup": true,
+    "bin": "bin\\ladybird.exe",
+    "shortcuts": [
+        [
+            "bin\\ladybird.exe",
+            "Ladybird"
+        ]
+    ],
+    "checkver": {
+        "url": "https://download.ladybird.org/releases.json",
+        "regex": "ladybird-([\\d.]+)-Windows-x64\\.exe"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://download.ladybird.org/windows/$version/ladybird-$version-Windows-x64.exe"
+            }
+        },
+        "hash": {
+            "url": "https://download.ladybird.org/releases.json",
+            "jsonpath": "$..downloads[?(@.name == '$basename')].sha256"
+        }
+    }
+}
