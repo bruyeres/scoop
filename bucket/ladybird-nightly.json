@@ -1,0 +1,41 @@
+{
+    "version": "20261230-d9c95e6",
+    "description": "Independent web browser with its own engine (ElRobaMichis' unofficial nightly builds)",
+    "homepage": "https://github.com/ElRobaMichis/ladybird-browser-windows",
+    "license": "BSD-2-Clause",
+    "notes": "These nightly builds are not made or supported by the Ladybird Browser Initiative. The official alpha releases are at https://ladybird.org/download/.",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/ElRobaMichis/ladybird-browser-windows/releases/download/nightly-20261230-d9c95e6/ladybird-nightly-windows-x86_64-20261230-d9c95e6.zip",
+            "hash": "f07177e39f7aa7190e4a4550f85175b2c88f86d7c1f7f8e8db6059ecf615e841",
+            "extract_dir": "ladybird-nightly-windows-x86_64-20261230-d9c95e6"
+        }
+    },
+    "bin": [
+        [
+            "bin\\ladybird.exe",
+            "ladybird-nightly"
+        ]
+    ],
+    "shortcuts": [
+        [
+            "bin\\ladybird.exe",
+            "Ladybird Nightly"
+        ]
+    ],
+    "checkver": {
+        "url": "https://github.com/ElRobaMichis/ladybird-browser-windows/releases.atom",
+        "regex": "/releases/tag/nightly-(\\d{8}-[\\da-f]+)"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/ElRobaMichis/ladybird-browser-windows/releases/download/nightly-$version/ladybird-nightly-windows-x86_64-$version.zip",
+                "extract_dir": "ladybird-nightly-windows-x86_64-$version"
+            }
+        },
+        "hash": {
+            "url": "$baseurl/SHA256SUMS.txt"
+        }
+    }
+}
